@@ -1,0 +1,419 @@
+/* ===== BASIC RESET ===== */
+/* Removes default spacing that browsers add */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Smooth scrolling when clicking nav links */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===== COLOURS (stored as variables so they are easy to change) ===== */
+:root {
+    --dark: #0f172a;
+    --dark-light: #1e293b;
+    --accent: #38bdf8;
+    --accent-dark: #0284c7;
+    --text: #334155;
+    --light-bg: #f1f5f9;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ===== NAVIGATION BAR ===== */
+.navbar {
+    position: sticky;          /* stays at the top when scrolling */
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 8%;
+    background: var(--dark);
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--white);
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+/* ===== HERO / ABOUT SECTION ===== */
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+    background: linear-gradient(135deg, var(--dark), var(--dark-light));
+    color: var(--white);
+}
+
+.hero-content {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+/* Circle with my initials */
+.avatar {
+    flex-shrink: 0;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 4.5rem;
+    font-weight: 700;
+    color: var(--dark);
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    box-shadow: 0 0 40px rgba(56, 189, 248, 0.4);
+}
+
+.greeting {
+    color: var(--accent);
+    font-size: 1.1rem;
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    line-height: 1.2;
+}
+
+.hero h2 {
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: #94a3b8;
+    margin-bottom: 18px;
+}
+
+.intro {
+    max-width: 600px;
+    color: #cbd5e1;
+    margin-bottom: 28px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    margin-right: 12px;
+    margin-bottom: 10px;
+    border-radius: 30px;
+    font-weight: 500;
+    background: var(--accent);
+    color: var(--dark);
+    border: 2px solid var(--accent);
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: transparent;
+    color: var(--accent);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--accent);
+}
+
+.btn-outline:hover {
+    background: var(--accent);
+    color: var(--dark);
+}
+
+/* ===== GENERAL SECTION STYLE ===== */
+.section {
+    padding: 80px 8%;
+}
+
+/* Every second section gets a light grey background */
+.section-alt {
+    background: var(--light-bg);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--dark);
+    margin-bottom: 45px;
+}
+
+/* Small blue line under each section title */
+.section-title::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    margin: 10px auto 0;
+    border-radius: 2px;
+    background: var(--accent);
+}
+
+/* ===== CARDS (used in skills, projects, workshops) ===== */
+.card {
+    background: var(--white);
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Card lifts up a little when mouse goes over it */
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.card h3 {
+    color: var(--dark);
+    margin-bottom: 12px;
+}
+
+/* ===== EDUCATION TIMELINE ===== */
+.timeline {
+    max-width: 750px;
+    margin: 0 auto;
+    border-left: 3px solid var(--accent);
+    padding-left: 30px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 35px;
+}
+
+/* The round dot on the timeline line */
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -39px;
+    top: 5px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--white);
+    box-shadow: 0 0 0 2px var(--accent);
+}
+
+.year {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+}
+
+.timeline-item h3 {
+    color: var(--dark);
+}
+
+/* ===== SKILLS ===== */
+/* Grid makes cards sit side by side and wrap on small screens */
+.skills-grid,
+.projects-grid,
+.workshops-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tags span {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    background: #e0f2fe;
+    color: var(--accent-dark);
+}
+
+/* ===== PROJECTS ===== */
+.project-card {
+    position: relative;
+    border-top: 4px solid var(--accent);
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    background: var(--dark);
+    color: var(--accent);
+}
+
+.tech {
+    margin-top: 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+}
+
+/* ===== ACHIEVEMENTS ===== */
+.achievements-title {
+    margin-top: 70px;
+}
+
+.achievements {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.achievement {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 28px;
+    border-radius: 14px;
+    background: var(--light-bg);
+    max-width: 420px;
+}
+
+.icon {
+    font-size: 2rem;
+}
+
+/* ===== WORKSHOPS ===== */
+.workshop-card {
+    text-align: center;
+}
+
+.workshop-card .icon {
+    display: block;
+    font-size: 2.6rem;
+    margin-bottom: 10px;
+}
+
+/* ===== CONTACT ===== */
+.contact-text {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 26px;
+    border-radius: 12px;
+    background: var(--dark);
+    color: var(--white);
+    transition: background 0.3s;
+}
+
+.contact-item:hover {
+    background: var(--accent-dark);
+}
+
+.contact-item .icon {
+    font-size: 1.4rem;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: var(--dark);
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+/* These rules only apply when the screen is 768px wide or smaller (tablets and phones) */
+@media (max-width: 768px) {
+
+    /* Logo on top, nav links below it */
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px 5%;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .nav-links a {
+        font-size: 0.85rem;
+    }
+
+    /* Avatar goes above the text instead of beside it */
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .avatar {
+        width: 150px;
+        height: 150px;
+        font-size: 3rem;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero h2 {
+        font-size: 1.1rem;
+    }
+
+    .section {
+        padding: 60px 5%;
+    }
+
+    .section-title {
+        font-size: 1.6rem;
+    }
+}
